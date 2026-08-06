@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
 import { getContactOverviewApi, submitContactMessageApi } from '@/api/contact'
+import contactHero from '@/assets/page-contact-hero.webp'
 
 const authStore = useAuthStore()
 
@@ -96,7 +97,7 @@ onMounted(async () => {
 
 <template>
   <div class="ct-page">
-    <section class="ct-hero">
+    <section class="ct-hero" :style="{ '--ct-hero-image': `url(${contactHero})` }">
       <div class="ct-hero__inner">
         <span class="ct-kicker">CONTACT</span>
         <h1>联系我们</h1>
@@ -401,4 +402,27 @@ onMounted(async () => {
     padding: 16px;
   }
 }
+.ct-hero {
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  padding: 48px;
+  overflow: hidden;
+  border: 1px solid rgba(220, 174, 93, .55);
+  border-radius: 24px;
+  background: linear-gradient(90deg, rgba(69,0,0,.97), rgba(92,4,2,.84) 44%, rgba(92,4,2,.12) 74%), var(--ct-hero-image) center / cover;
+  color: #fff3cf;
+  box-shadow: 0 18px 45px rgba(83,9,5,.2);
+}
+.ct-hero__inner { max-width: 650px; }
+.ct-kicker { color: #f4ca7a; background: rgba(86,0,0,.4); border-color: rgba(232,188,105,.55); }
+.ct-hero h1 { font-family: 'STKaiti','KaiTi',serif; letter-spacing: .08em; }
+.ct-hero p { color: rgba(255,244,216,.9); }
+.ct-summary-card,.ct-info-item,.ct-latest-item { border-color: #e3cda8; background: rgba(255,251,241,.95); }
+.ct-summary-card__label,.ct-info-item__label { color: #9b211a; }
+.ct-summary-card__value,.ct-card__header h2,.ct-latest-item h3 { color: #8b1712; }
+.ct-card { border-color: #e0c69d; border-radius: 20px; background: rgba(255,251,241,.95); box-shadow: 0 12px 32px rgba(93,31,19,.07); }
+.ct-card :deep(.el-card__header) { border-bottom-color: #ead8b9; }
+.ct-form :deep(.el-input__wrapper),.ct-form :deep(.el-textarea__inner),.ct-form :deep(.el-select__wrapper) { box-shadow: 0 0 0 1px #dec9a9 inset; background: #fffdf7; }
+@media (max-width: 768px) { .ct-hero { min-height: 260px; padding: 28px; background-position: 63% center; } }
 </style>

@@ -582,23 +582,35 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  padding-bottom: 12px;
+  background: radial-gradient(circle at 88% 42%, rgba(180, 83, 9, 0.06), transparent 28%);
 }
 
 .ec-hero {
-  padding: 40px;
-  border-radius: 28px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 360px;
+  padding: 52px 56px 76px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 172, 92, 0.58);
+  border-radius: 22px;
   background:
-    radial-gradient(circle at top left, rgba(217, 119, 6, 0.24), transparent 24%),
-    linear-gradient(135deg, #7f1d1d 0%, #9f1239 44%, #7c2d12 100%);
+    linear-gradient(90deg, rgba(42, 7, 5, 0.94) 0%, rgba(79, 13, 8, 0.72) 38%, rgba(41, 10, 6, 0.05) 72%),
+    url('../../assets/page-emb-hero.webp') center / cover no-repeat;
   color: #fff7ed;
+  box-shadow: 0 18px 45px rgba(73, 16, 8, 0.22);
 }
+
+.ec-hero__inner { position: relative; z-index: 1; max-width: 680px; }
 
 .ec-kicker {
   display: inline-flex;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(73, 16, 8, 0.5);
+  border: 1px solid rgba(237, 192, 105, 0.6);
+  color: #f7d78b;
   font-size: 12px;
   letter-spacing: 1.6px;
 }
@@ -606,6 +618,9 @@ onMounted(() => {
 .ec-hero h1 {
   margin: 18px 0 12px;
   font-size: clamp(32px, 4vw, 48px);
+  font-family: "STKaiti", "KaiTi", serif;
+  color: #ffe8ab;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.38);
 }
 
 .ec-hero p {
@@ -619,6 +634,9 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 16px;
+  position: relative;
+  z-index: 2;
+  margin: -58px 24px 0;
 }
 
 .ec-summary-card,
@@ -631,6 +649,7 @@ onMounted(() => {
   border-radius: 24px;
   border: 1px solid #f0dce1;
   background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 28px rgba(91, 34, 18, 0.08);
 }
 
 .ec-summary-card {
@@ -657,8 +676,19 @@ onMounted(() => {
 }
 
 .ec-card {
-  border-radius: 28px;
+  border: 1px solid #e9d1ad;
+  border-radius: 20px;
+  background: rgba(255, 252, 245, 0.96);
+  box-shadow: 0 14px 35px rgba(94, 41, 18, 0.08);
 }
+
+.ec-work-card,
+.ec-rank-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.ec-work-card:hover,
+.ec-rank-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(94, 41, 18, 0.13); }
+
+:deep(.el-tabs__item.is-active) { color: #9f1d16; }
+:deep(.el-tabs__active-bar) { background-color: #b88a3b; }
 
 .ec-card__header,
 .ec-toolbar,
@@ -906,6 +936,8 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
+  .ec-hero { min-height: 300px; padding: 34px 24px 62px; background-position: 62% center; }
+  .ec-summary { margin: -52px 12px 0; }
   .ec-hero,
   .ec-card :deep(.el-card__body) {
     padding: 24px;

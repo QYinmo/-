@@ -8,455 +8,65 @@ const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
 const mobileNavVisible = ref(false)
-
 const menuItems = [
-  { path: '/', label: '首页', summary: '品牌门户' },
-  { path: '/video-contest', label: '视频大赛', summary: '影像专题' },
-  { path: '/emb-contest', label: '绣红旗大赛', summary: '作品征集' },
-  { path: '/red-culture', label: '红旗文化', summary: '文化专题' },
-  { path: '/public-welfare', label: '公益纪实', summary: '公益行动' },
-  { path: '/skill-teaching', label: '技艺教学', summary: '非遗传承' },
-  { path: '/interaction', label: '互动交流', summary: '社区参与' },
-  { path: '/contact', label: '联系我们', summary: '品牌沟通' },
+  { path: '/', label: '首页' }, { path: '/video-contest', label: '视频大赛' },
+  { path: '/emb-contest', label: '绣红旗大赛' }, { path: '/red-culture', label: '红旗文化' },
+  { path: '/public-welfare', label: '公益纪实' }, { path: '/skill-teaching', label: '技艺教学' },
+  { path: '/interaction', label: '互动交流' }, { path: '/contact', label: '联系我们' },
 ]
-
 const activePath = computed(() => route.path)
 const username = computed(() => authStore.user?.display_name || authStore.user?.username || '平台访客')
 const showAdminEntry = computed(() => ['admin', 'moderator'].includes(authStore.user?.role))
-
-function isActive(path) {
-  return path === '/' ? activePath.value === '/' : activePath.value.startsWith(path)
-}
-
-function closeMobileNav() {
-  mobileNavVisible.value = false
-}
-
-function navigateTo(path) {
-  closeMobileNav()
-  router.push(path)
-}
-
-function handleLogout() {
-  authStore.logout()
-  closeMobileNav()
-  ElMessage.success('已退出登录')
-  router.push('/')
-}
+function isActive(path) { return path === '/' ? activePath.value === '/' : activePath.value.startsWith(path) }
+function navigateTo(path) { mobileNavVisible.value = false; router.push(path) }
+function handleLogout() { authStore.logout(); mobileNavVisible.value = false; ElMessage.success('已退出登录'); router.push('/') }
 </script>
 
 <template>
   <div class="app-shell">
     <header class="shell-header">
-      <div class="shell-header__brand" @click="navigateTo('/')">
-        <p class="brand-kicker">XIU HONG QI</p>
-        <div class="brand-title">绣红旗</div>
+      <div class="header-inner">
+        <div class="brand" @click="navigateTo('/')"><span class="brand-seal">绣</span><div><strong>绣红旗</strong><small>红色文化与非遗展示平台</small></div></div>
+        <nav class="shell-nav" aria-label="主导航">
+          <button v-for="item in menuItems" :key="item.path" :class="{ active:isActive(item.path) }" @click="navigateTo(item.path)">{{ item.label }}</button>
+        </nav>
+        <div class="header-actions">
+          <button v-if="showAdminEntry" @click="navigateTo('/admin')">后台</button>
+          <button v-if="authStore.isLoggedIn" @click="navigateTo('/user')">{{ username }}</button>
+          <button v-if="authStore.isLoggedIn" @click="handleLogout">退出</button>
+          <button v-else class="login" @click="navigateTo('/login')">♙ 登录 / 注册</button>
+        </div>
+        <button class="mobile-toggle" aria-label="打开菜单" @click="mobileNavVisible=true"><span></span><span></span><span></span></button>
       </div>
-
-      <nav class="shell-nav" aria-label="主导航">
-        <button
-          v-for="item in menuItems"
-          :key="item.path"
-          type="button"
-          class="shell-nav__item"
-          :class="{ 'shell-nav__item--active': isActive(item.path) }"
-          @click="navigateTo(item.path)"
-        >
-          {{ item.label }}
-        </button>
-      </nav>
-
-      <div class="shell-header__actions">
-        <span class="user-name">{{ username }}</span>
-        <el-button v-if="showAdminEntry" size="small" plain @click="navigateTo('/admin')">后台</el-button>
-        <el-button v-if="authStore.isLoggedIn" size="small" plain @click="navigateTo('/user')">用户中心</el-button>
-        <el-button v-if="authStore.isLoggedIn" size="small" type="danger" @click="handleLogout">退出</el-button>
-        <el-button v-else size="small" type="danger" @click="navigateTo('/login')">登录</el-button>
-      </div>
-
-      <button class="shell-mobile-toggle" @click="mobileNavVisible = true" aria-label="打开菜单">
-        <span></span><span></span><span></span>
-      </button>
     </header>
 
-    <main class="shell-main">
-      <router-view />
-    </main>
+    <main class="shell-main"><router-view /></main>
 
     <footer class="shell-footer">
-      <div class="footer-card">
-        <div>
-          <p class="footer-kicker">PLATFORM FOOTER</p>
-          <h3>红色文化传播 · 非遗技艺传承 · 多元参与体验</h3>
-        </div>
-        <p>
-          平台围绕文化展示、赛事活动、公益传播与互动参与展开，致力于构建更正式、更完整、
-          更具品牌感的数字展示体验。
-        </p>
-        <p class="footer-company">@ 旗芯数智（陕西）科技有限公司 版权所有</p>
+      <div class="footer-inner">
+        <div class="footer-brand"><span class="brand-seal">绣</span><div><strong>绣红旗</strong><p>绣红旗红色文化与非遗展示平台</p><small>让红色文化与非遗技艺在新时代绽放光彩。</small></div></div>
+        <div class="footer-links"><h3>快速导航</h3><div><button v-for="item in menuItems.slice(0,7)" :key="item.path" @click="navigateTo(item.path)">{{ item.label }}</button></div></div>
+        <div class="footer-support"><h3>帮助支持</h3><button @click="navigateTo('/contact')">平台指南</button><button @click="navigateTo('/contact')">常见问题</button><button @click="navigateTo('/contact')">联系我们</button></div>
       </div>
+      <p class="copyright">© 2025 绣红旗红色文化与非遗展示平台　版权所有　@ 旗芯数智（陕西）科技有限公司</p>
     </footer>
 
     <el-drawer v-model="mobileNavVisible" direction="rtl" :with-header="false" class="shell-mobile-drawer">
-      <div class="shell-mobile-drawer__inner">
-        <div class="shell-mobile-drawer__brand" @click="navigateTo('/')">
-          <p class="brand-kicker">XIU HONG QI</p>
-          <h2>绣红旗</h2>
-        </div>
-
-        <div class="shell-mobile-drawer__user">
-          <span>{{ username }}</span>
-        </div>
-
-        <nav class="shell-mobile-drawer__nav" aria-label="移动端导航">
-          <button
-            v-for="item in menuItems"
-            :key="item.path"
-            type="button"
-            class="shell-nav__item shell-nav__item--mobile"
-            :class="{ 'shell-nav__item--active': isActive(item.path) }"
-            @click="navigateTo(item.path)"
-          >
-            {{ item.label }}
-          </button>
-        </nav>
-
-        <div class="shell-mobile-drawer__actions">
-          <el-button v-if="showAdminEntry" plain @click="navigateTo('/admin')">进入后台</el-button>
-          <el-button v-if="authStore.isLoggedIn" plain @click="navigateTo('/user')">用户中心</el-button>
-          <el-button v-if="authStore.isLoggedIn" type="danger" @click="handleLogout">退出登录</el-button>
-          <el-button v-else type="danger" @click="navigateTo('/login')">登录 / 注册</el-button>
-        </div>
-      </div>
+      <div class="drawer-brand"><span class="brand-seal">绣</span><strong>绣红旗</strong></div>
+      <nav class="drawer-nav"><button v-for="item in menuItems" :key="item.path" :class="{ active:isActive(item.path) }" @click="navigateTo(item.path)">{{ item.label }}</button></nav>
+      <div class="drawer-actions"><button v-if="showAdminEntry" @click="navigateTo('/admin')">进入后台</button><button v-if="authStore.isLoggedIn" @click="navigateTo('/user')">用户中心</button><button v-if="authStore.isLoggedIn" @click="handleLogout">退出登录</button><button v-else @click="navigateTo('/login')">登录 / 注册</button></div>
     </el-drawer>
   </div>
 </template>
 
 <style scoped lang="scss">
-.app-shell {
-  position: relative;
-  padding: 18px;
-}
-
-.shell-header,
-.shell-main,
-.footer-card {
-  width: min(1400px, 100%);
-  margin: 0 auto;
-}
-
-/* ========== Header: 横向导航条 ========== */
-.shell-header {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 0 28px;
-  height: 64px;
-  border: 1px solid rgba(234, 217, 199, 0.9);
-  border-radius: 16px;
-  background: #fffaf5;
-  box-shadow: var(--xhq-shadow-md);
-}
-
-.shell-header__brand {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.brand-kicker {
-  margin: 0;
-  color: var(--xhq-accent);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-.brand-title {
-  margin: 0;
-  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
-  font-size: 20px;
-  line-height: 1;
-  color: var(--xhq-primary-deep);
-  white-space: nowrap;
-}
-
-/* ========== Nav: 横向栏目 ========== */
-.shell-nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex: 1;
-  overflow-x: auto;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.shell-nav__item {
-  display: flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--xhq-text-muted);
-  background: none;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.2s ease, background 0.2s ease;
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: 4px;
-    left: 50%;
-    transform: translateX(-50%) scaleX(0);
-    width: 20px;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--xhq-primary);
-    transition: transform 0.25s ease;
-  }
-
-  &:hover {
-    color: var(--xhq-primary);
-    background: rgba(152, 27, 30, 0.05);
-  }
-
-  &--active {
-    color: var(--xhq-primary);
-
-    &::after {
-      transform: translateX(-50%) scaleX(1);
-    }
-  }
-}
-
-/* ========== Actions: 右侧操作区 ========== */
-.shell-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.user-name {
-  font-size: 13px;
-  color: var(--xhq-accent);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* ========== 移动端汉堡按钮 ========== */
-.shell-mobile-toggle {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  width: 28px;
-  padding: 4px;
-  background: none;
-  border: none;
-  cursor: pointer;
-
-  span {
-    display: block;
-    height: 2px;
-    background: var(--xhq-primary-deep);
-    border-radius: 1px;
-    transition: transform 0.25s ease;
-
-    &:nth-child(2) {
-      width: 70%;
-      margin-left: auto;
-    }
-
-    &:nth-child(3) {
-      width: 50%;
-      margin-left: auto;
-    }
-  }
-}
-
-/* ========== Main & Footer ========== */
-.shell-main {
-  margin-top: 18px;
-}
-
-.shell-footer {
-  padding: 18px 0 30px;
-}
-
-.footer-company {
-  margin: 8px 0 0;
-  color: var(--xhq-primary-deep);
-  font-weight: 700;
-}
-
-.footer-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 20px 24px;
-  border-radius: 26px;
-  border: 1px solid rgba(234, 217, 199, 0.9);
-  background: rgba(255, 250, 244, 0.9);
-  box-shadow: var(--xhq-shadow-md);
-}
-
-.footer-card h3 {
-  margin: 8px 0 0;
-  font-size: 22px;
-  color: var(--xhq-primary-deep);
-}
-
-.footer-card p {
-  margin: 0;
-  color: var(--xhq-text-muted);
-  line-height: 1.8;
-}
-
-.footer-kicker {
-  margin: 0;
-  color: var(--xhq-accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-/* ========== 移动端抽屉 ========== */
-.shell-mobile-drawer__inner {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-height: 100%;
-}
-
-.shell-mobile-drawer__brand {
-  padding: 4px 0 8px;
-  cursor: pointer;
-}
-
-.shell-mobile-drawer__brand h2 {
-  margin: 10px 0 0;
-  color: var(--xhq-primary-deep);
-  font-family: "Source Han Serif SC", "STSong", "SimSun", serif;
-  font-size: 26px;
-}
-
-.shell-mobile-drawer__user {
-  display: flex;
-  align-items: center;
-  padding: 14px 16px;
-  border: 1px solid #eadfce;
-  border-radius: 16px;
-  background: linear-gradient(180deg, rgba(255, 253, 250, 0.96), rgba(252, 244, 234, 0.94));
-  color: var(--xhq-primary-deep);
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.shell-mobile-drawer__nav {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.shell-nav__item--mobile {
-  justify-content: flex-start;
-  height: 44px;
-  padding: 0 16px;
-  border-radius: 12px;
-
-  &:hover {
-    background: rgba(152, 27, 30, 0.06);
-  }
-
-  &::after {
-    display: none;
-  }
-
-  &.shell-nav__item--active {
-    background: rgba(152, 27, 30, 0.08);
-  }
-}
-
-.shell-mobile-drawer__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: auto;
-}
-
-.shell-mobile-drawer__actions :deep(.el-button) {
-  width: 100%;
-}
-
-/* ========== 响应式 ========== */
-@media (max-width: 1024px) {
-  .shell-nav__item {
-    padding: 0 12px;
-    font-size: 13px;
-  }
-
-  .brand-title {
-    font-size: 17px;
-  }
-
-  .shell-header__actions :deep(.el-button) {
-    padding-inline: 12px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 767px) {
-  .app-shell {
-    padding: 12px;
-  }
-
-  .shell-header {
-    height: 56px;
-    padding: 0 16px;
-    gap: 12px;
-    border-radius: 14px;
-  }
-
-  .brand-title {
-    font-size: 17px;
-  }
-
-  .shell-nav,
-  .shell-header__actions {
-    display: none;
-  }
-
-  .shell-mobile-toggle {
-    display: flex;
-    flex-shrink: 0;
-    margin-left: auto;
-  }
-
-  .shell-main {
-    margin-top: 12px;
-  }
-
-  .footer-card {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px;
-    border-radius: 22px;
-  }
-
-  .footer-card h3 {
-    font-size: clamp(18px, 5vw, 22px);
-  }
-}
+.app-shell{min-height:100vh;background:#f7f0e5}.shell-header{height:72px;position:relative;z-index:20;color:#fbe6b2;background:linear-gradient(90deg,#4b0303,#790907 48%,#430202);box-shadow:0 3px 14px rgba(45,0,0,.3)}
+.header-inner,.footer-inner{width:min(1400px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center}.brand{display:flex;align-items:center;gap:11px;cursor:pointer;flex:0 0 auto}.brand-seal{display:grid;place-items:center;width:39px;height:39px;border:1px solid #d29b45;border-radius:50%;color:#f2c76f;font:700 20px serif}.brand strong{display:block;color:#f3cc7c;font:700 27px "STKaiti","KaiTi",serif;letter-spacing:.14em}.brand small{display:block;margin-top:2px;color:#e5c896;font-size:10px;letter-spacing:.14em}
+.shell-nav{height:100%;margin-left:auto;display:flex;align-items:stretch}.shell-nav button,.header-actions button{position:relative;border:0;background:none;color:#f1d9ad;cursor:pointer;white-space:nowrap}.shell-nav button{padding:0 17px;font-size:14px}.shell-nav button::after{content:"";position:absolute;left:30%;right:30%;bottom:11px;height:2px;background:#e3b85e;transform:scaleX(0);transition:.2s}.shell-nav button:hover,.shell-nav button.active{color:#ffe296}.shell-nav button.active::after{transform:scaleX(1)}
+.header-actions{display:flex;gap:7px;margin-left:15px}.header-actions button{padding:9px 12px;border:1px solid rgba(222,177,86,.5);border-radius:5px}.header-actions .login{background:linear-gradient(135deg,#f5d18a,#dfaa54);color:#68120d;font-weight:700}.mobile-toggle{display:none;margin-left:auto;border:0;background:none}.mobile-toggle span{display:block;width:25px;height:2px;margin:5px;background:#f5d18a}
+.shell-main{min-height:60vh}.shell-footer{color:#f0d09a;background:linear-gradient(90deg,#510403,#7a0d08 50%,#4a0303);position:relative;overflow:hidden}.shell-footer::after{content:"";position:absolute;right:-30px;bottom:22px;width:370px;height:100px;opacity:.2;background:url('@/assets/home-hero-red-gold-v2.webp') 75% 67%/700px auto no-repeat}.footer-inner{height:auto;min-height:145px;gap:70px;padding:26px 0;position:relative;z-index:1}.footer-brand{display:flex;gap:15px;min-width:355px}.footer-brand .brand-seal{width:52px;height:52px}.footer-brand strong{font:700 32px "STKaiti","KaiTi",serif}.footer-brand p{margin:4px 0;font-size:14px}.footer-brand small{color:#c9a474}.footer-links{flex:1}.footer-inner h3{margin:0 0 12px;color:#f1c36d;font-size:15px}.footer-links>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.footer-inner button{padding:0;border:0;text-align:left;background:none;color:#ddbd8c;cursor:pointer}.footer-support{display:flex;min-width:110px;flex-direction:column;gap:8px}.copyright{position:relative;z-index:1;margin:0;padding:11px;text-align:center;border-top:1px solid rgba(225,177,84,.2);font-size:12px;color:#c9a475}
+.drawer-brand{display:flex;align-items:center;gap:12px;color:#86150f;font:700 26px serif}.drawer-nav{display:flex;flex-direction:column;gap:5px;margin-top:25px}.drawer-nav button,.drawer-actions button{padding:13px 15px;border:0;border-radius:6px;background:#f8eee1;color:#64241c;text-align:left}.drawer-nav button.active{color:#fff4d9;background:#921a14}.drawer-actions{display:flex;flex-direction:column;gap:8px;margin-top:25px}
+@media(max-width:1180px){.shell-nav button{padding:0 10px}.brand small{display:none}.header-actions button:not(.login){display:none}}
+@media(max-width:900px){.shell-nav,.header-actions{display:none}.mobile-toggle{display:block}.header-inner{width:calc(100% - 28px)}.shell-header{height:62px}.footer-inner{width:calc(100% - 32px);flex-wrap:wrap;gap:25px}.footer-brand{min-width:100%}.footer-links{min-width:65%}}
+@media(max-width:560px){.footer-links>div{grid-template-columns:repeat(2,1fr)}.footer-links,.footer-support{min-width:100%}.brand strong{font-size:23px}.copyright{padding:11px 20px;line-height:1.6}}
 </style>

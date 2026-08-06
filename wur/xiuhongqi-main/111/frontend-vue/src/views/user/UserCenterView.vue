@@ -4,6 +4,7 @@ import { ElMessage } from 'element-plus'
 import { UploadFilled } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 import { getUserDashboardApi, updateUserProfileApi } from '@/api/user'
+import userHero from '@/assets/page-user-hero.webp'
 
 const authStore = useAuthStore()
 
@@ -185,7 +186,7 @@ onMounted(() => {
 
 <template>
   <div class="uc-page">
-    <section class="uc-hero">
+    <section class="uc-hero" :style="{ '--uc-hero-image': `url(${userHero})` }">
       <div class="uc-hero__inner">
         <span class="uc-kicker">USER CENTER</span>
         <h1>用户中心</h1>
@@ -750,4 +751,29 @@ onMounted(() => {
     padding: 16px;
   }
 }
+.uc-hero {
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+  padding: 48px;
+  overflow: hidden;
+  border: 1px solid rgba(220,174,93,.55);
+  border-radius: 24px;
+  background: linear-gradient(90deg, rgba(54,0,0,.97), rgba(77,0,0,.84) 44%, rgba(77,0,0,.12) 74%), var(--uc-hero-image) center / cover;
+  color: #fff3cf;
+  box-shadow: 0 18px 45px rgba(83,9,5,.2);
+}
+.uc-hero__inner { max-width: 650px; }
+.uc-kicker { color: #f4ca7a; background: rgba(86,0,0,.4); border-color: rgba(232,188,105,.55); }
+.uc-hero h1 { font-family: 'STKaiti','KaiTi',serif; letter-spacing: .08em; }
+.uc-hero p { color: rgba(255,244,216,.9); }
+.uc-summary-card,.uc-profile-card,.uc-main-card,.uc-detail-item,.uc-work-card,.uc-list-item { border-color: #e3cda8; background: rgba(255,251,241,.95); }
+.uc-summary-card__label,.uc-detail-item__label,.uc-section-title { color: #9b211a; }
+.uc-avatar { border: 3px solid #d9ad62; background: linear-gradient(135deg,#aa211b,#680704); box-shadow: 0 9px 22px rgba(108,8,5,.2); }
+.uc-main-card,.uc-profile-card { border-radius: 20px; box-shadow: 0 12px 32px rgba(93,31,19,.07); }
+.uc-main-card :deep(.el-card__header) { border-bottom-color: #ead8b9; }
+.uc-main-card :deep(.el-tabs__item.is-active),.uc-main-card :deep(.el-tabs__item:hover) { color: #9b211a; }
+.uc-main-card :deep(.el-tabs__active-bar) { background: #a51d17; }
+.uc-work-card__image { background: linear-gradient(135deg,#f4dfbc,#ead0a1); }
+@media (max-width: 768px) { .uc-hero { min-height: 270px; padding: 28px; background-position: 65% center; } }
 </style>

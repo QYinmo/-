@@ -3,6 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { UploadFilled } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
+import teachingHeroImage from '@/assets/page-teaching-hero.webp'
 import {
   createSkillTeachingWorkApi,
   getSkillTeachingCategoriesApi,
@@ -14,6 +15,7 @@ import {
 } from '@/api/skillTeaching'
 
 const authStore = useAuthStore()
+const heroStyle = { backgroundImage: `url(${teachingHeroImage})` }
 
 const activeTab = ref('courses')
 const loading = ref(false)
@@ -172,7 +174,7 @@ onMounted(() => {
 
 <template>
   <div class="st-page">
-    <section class="st-hero">
+    <section class="st-hero" :style="heroStyle">
       <div class="st-hero__inner">
         <span class="st-kicker">SKILL TEACHING</span>
         <h1>技艺教学</h1>
@@ -803,5 +805,108 @@ onMounted(() => {
     width: 48px;
     height: 48px;
   }
+}
+
+/* Red-gold heritage theme */
+.st-page {
+  --st-red: #8f1718;
+  --st-deep: #4e0c0c;
+  --st-gold: #c89242;
+  --st-paper: #fffaf0;
+  gap: 22px;
+  color: #3d2922;
+}
+
+.st-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(36px, 6vw, 76px);
+  border: 1px solid rgba(219, 169, 88, 0.66);
+  border-radius: 8px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 18px 45px rgba(74, 15, 10, 0.18);
+}
+
+.st-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(54, 4, 5, 0.25), transparent 60%);
+  pointer-events: none;
+}
+
+.st-hero__inner { max-width: 620px; }
+.st-kicker { color: #f8dfa6; border-color: rgba(237, 196, 112, 0.55); background: rgba(75, 8, 8, 0.32); }
+.st-hero h1 { font-family: "STKaiti", "KaiTi", serif; letter-spacing: 0.12em; text-shadow: 0 3px 14px rgba(20, 0, 0, 0.5); }
+.st-hero p { max-width: 590px; text-shadow: 0 2px 8px rgba(20, 0, 0, 0.46); }
+
+.st-summary-card,
+.st-card,
+.st-category-hint,
+.st-course-card,
+.st-resource-card,
+.st-work-card,
+.st-featured__content,
+.st-upload-shell,
+.st-chapter-item {
+  border-color: rgba(191, 139, 67, 0.35);
+  border-radius: 8px;
+  background-color: var(--st-paper);
+  background-image: radial-gradient(rgba(129, 72, 35, 0.05) 0.7px, transparent 0.7px);
+  background-size: 7px 7px;
+  box-shadow: 0 8px 22px rgba(84, 41, 20, 0.07);
+}
+
+.st-summary-card { position: relative; padding: 22px; overflow: hidden; }
+.st-summary-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(#8f1718, #d9a353); }
+.st-summary-card__label { color: #7d2420; }
+.st-summary-card__value { color: var(--st-red); font-family: Georgia, serif; }
+
+.st-card { overflow: hidden; }
+.st-card :deep(.el-card__header) { border-bottom-color: rgba(191, 139, 67, 0.3); background: rgba(255, 248, 232, 0.88); }
+.st-card :deep(.el-tabs__item.is-active),
+.st-card :deep(.el-tabs__item:hover) { color: var(--st-red); }
+.st-card :deep(.el-tabs__active-bar) { background-color: var(--st-gold); }
+.st-card__header h2 { font-family: "STKaiti", "KaiTi", serif; color: var(--st-red); letter-spacing: 0.08em; }
+
+.st-category { border-radius: 6px; border-color: rgba(191, 139, 67, 0.35); background: #fff9ec; color: #68201c; }
+.st-category:hover,
+.st-category.is-active { border-color: var(--st-gold); background: linear-gradient(135deg, #981b1c, #6f1113); color: #fff6df; box-shadow: 0 10px 22px rgba(115, 20, 17, 0.2); }
+.st-category.is-active span,
+.st-category:hover span { color: #f3d99f; }
+
+.st-course-card,
+.st-resource-card,
+.st-work-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.st-course-card:hover,
+.st-resource-card:hover,
+.st-work-card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(101, 37, 20, 0.13); }
+.st-course-card__cover,
+.st-work-card__image { background: linear-gradient(135deg, #7d1415, #d29c48); }
+.st-course-card h3,
+.st-resource-card h3,
+.st-work-card h3,
+.st-category-hint h3 { color: #721614; font-family: "STKaiti", "KaiTi", serif; }
+.st-resource-card__icon,
+.st-chapter-item__number { background: linear-gradient(145deg, #a11c1d, #671010); box-shadow: inset 0 0 0 2px rgba(232, 185, 98, 0.55); }
+.st-featured__media { border-radius: 8px; border: 1px solid rgba(201, 151, 75, 0.45); }
+.st-upload-form { border-radius: 6px; border-color: rgba(191, 139, 67, 0.3); background: rgba(255,255,255,0.7); }
+.st-page :deep(.el-button--danger) { --el-button-bg-color: #8f1718; --el-button-border-color: #8f1718; --el-button-hover-bg-color: #a72a23; --el-button-hover-border-color: #c99748; }
+
+@media (max-width: 768px) {
+  .st-hero { min-height: 280px; padding: 28px 22px; background-position: 60% center; }
+  .st-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(70, 5, 6, 0.42); }
+  .st-summary { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .st-summary { grid-template-columns: 1fr; }
+  .st-hero h1 { font-size: 34px; }
 }
 </style>

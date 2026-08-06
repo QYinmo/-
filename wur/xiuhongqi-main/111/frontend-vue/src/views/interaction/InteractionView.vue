@@ -2,6 +2,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import interactionHeroImage from '@/assets/page-interaction-hero.webp'
 import {
   createForumCommentApi,
   createForumPostApi,
@@ -20,6 +21,7 @@ import {
 } from '@/api/interaction'
 
 const authStore = useAuthStore()
+const heroStyle = { backgroundImage: `url(${interactionHeroImage})` }
 
 const activeTab = ref('forum')
 const loading = ref(false)
@@ -422,7 +424,7 @@ onMounted(() => {
 
 <template>
   <div class="ia-page">
-    <section class="ia-hero">
+    <section class="ia-hero" :style="heroStyle">
       <div class="ia-hero__inner">
         <span class="ia-kicker">INTERACTION</span>
         <h1>互动交流</h1>
@@ -1186,5 +1188,106 @@ onMounted(() => {
   .ia-like-btn {
     width: 100%;
   }
+}
+
+/* Red-gold heritage theme */
+.ia-page {
+  --ia-red: #8f1718;
+  --ia-deep: #4d0a0b;
+  --ia-gold: #c89242;
+  --ia-paper: #fffaf0;
+  gap: 22px;
+  color: #3d2922;
+}
+
+.ia-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(36px, 6vw, 76px);
+  border: 1px solid rgba(219, 169, 88, 0.66);
+  border-radius: 8px;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 0 18px 45px rgba(74, 15, 10, 0.18);
+}
+
+.ia-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(54, 4, 5, 0.24), transparent 62%);
+}
+
+.ia-hero__inner { max-width: 620px; }
+.ia-kicker { color: #f8dfa6; border-color: rgba(237, 196, 112, 0.55); background: rgba(75, 8, 8, 0.32); }
+.ia-hero h1 { font-family: "STKaiti", "KaiTi", serif; letter-spacing: 0.12em; text-shadow: 0 3px 14px rgba(20,0,0,.5); }
+.ia-hero p { max-width: 590px; color: rgba(255,248,228,.94); text-shadow: 0 2px 8px rgba(20,0,0,.46); }
+
+.ia-summary-card,
+.ia-latest-card,
+.ia-card,
+.ia-topic-card,
+.ia-topic-detail__hero,
+.ia-post-card,
+.ia-comment-focus,
+.ia-comment-card,
+.ia-message-form,
+.ia-message-card,
+.ia-event-card {
+  border-color: rgba(191, 139, 67, 0.35);
+  border-radius: 8px;
+  background-color: var(--ia-paper);
+  background-image: radial-gradient(rgba(129, 72, 35, 0.05) 0.7px, transparent 0.7px);
+  background-size: 7px 7px;
+  box-shadow: 0 8px 22px rgba(84, 41, 20, 0.07);
+}
+
+.ia-summary-card { position: relative; overflow: hidden; padding: 22px; }
+.ia-summary-card::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(#8f1718, #d9a353); }
+.ia-summary-card__label { color: #7d2420; }
+.ia-summary-card__value { color: var(--ia-red); font-family: Georgia, serif; }
+.ia-latest-card__tag { color: #7d2420; background: #f5e7c8; }
+.ia-latest-card h3,
+.ia-card__header h2,
+.ia-block-header h3,
+.ia-topic-card h4,
+.ia-topic-detail__hero h3,
+.ia-post-card h4,
+.ia-comment-focus h4,
+.ia-message-form h3,
+.ia-event-card h3 { color: #711715; font-family: "STKaiti", "KaiTi", serif; }
+
+.ia-card { overflow: hidden; }
+.ia-card :deep(.el-card__header) { border-bottom-color: rgba(191,139,67,.3); background: rgba(255,248,232,.88); }
+.ia-card :deep(.el-tabs__item.is-active),
+.ia-card :deep(.el-tabs__item:hover) { color: var(--ia-red); }
+.ia-card :deep(.el-tabs__active-bar) { background-color: var(--ia-gold); }
+.ia-section-chip { border-radius: 5px; border-color: rgba(191,139,67,.4); background: #fff9ec; color: #68201c; }
+.ia-section-chip.is-active { border-color: var(--ia-gold); background: linear-gradient(135deg,#981b1c,#6f1113); color: #fff6df; }
+
+.ia-topic-card:hover,
+.ia-topic-card.is-active,
+.ia-post-card:hover,
+.ia-post-card.is-active { border-color: var(--ia-gold); box-shadow: 0 14px 28px rgba(117,29,20,.13); }
+.ia-like-btn { border-color: rgba(191,139,67,.45); background: #fff7e8; color: #7d2420; }
+.ia-like-btn.is-active { border-color: var(--ia-gold); background: #8f1718; }
+.ia-event-card__media { background: linear-gradient(135deg,#761416,#d7a64f); }
+.ia-event-card__requirements { border: 1px solid rgba(201,151,75,.25); background: #fff1d4; color: #7b2b1d; }
+.ia-page :deep(.el-button--danger) { --el-button-bg-color: #8f1718; --el-button-border-color: #8f1718; --el-button-hover-bg-color: #a72a23; --el-button-hover-border-color: #c99748; }
+
+@media (max-width: 768px) {
+  .ia-hero { min-height: 280px; padding: 28px 22px; background-position: 60% center; }
+  .ia-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(70,5,6,.42); }
+  .ia-summary { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .ia-summary { grid-template-columns: 1fr; }
+  .ia-hero h1 { font-size: 34px; }
 }
 </style>
